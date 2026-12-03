@@ -34,12 +34,12 @@ export default {
     mounted(){
         this.loadFlower();
     }
-
 }
 
 </script>
 <template>
-    <form @submit.prevent="submitCreateFlower">
+    <div bg-white class="border-2 border-slate-200 w-900 flex justify-center items-center rounded-2xl">
+    <form @submit.prevent="submitCreateFlower" class="">
         <label for="name">Name</label>
         <input v-model="newFlower.name" type="text" name="name">
         
@@ -54,6 +54,7 @@ export default {
 
         <button type="submit">Hozzáadás</button>
     </form>
+    </div>
 
     <table>
         <thead>

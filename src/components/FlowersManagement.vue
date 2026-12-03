@@ -1,5 +1,5 @@
 <script setup>
-import { createFlower, getFlower } from '../api/flowers';
+import { createFlower, deleteFlower, getFlower } from '../api/flowers';
 
 
 </script>
@@ -24,6 +24,10 @@ export default {
         },
         async submitCreateFlower(){
             await createFlower(this.newFlower);
+            await this.loadFlower();
+        },
+        async removeFlower(id){
+            await deleteFlower(id);
             await this.loadFlower();
         }
     },
@@ -69,13 +73,8 @@ export default {
                 <td>{{ flower.color }}</td>
                 <td><img :src= "flower.image" :alt="flower.name"></td>
                 <td>{{ flower.isAngiosperm ? "nyilvatermő" : "nem" }}</td>
-                <td><button>Törlés</button></td>
+                <td><button @click="removeFlower(flower.id)">Törlés</button></td>
             </tr>
         </tbody>
     </table>
-
-
-
-
-
 </template>

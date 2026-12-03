@@ -1,5 +1,5 @@
 <script setup>
-import { getFlower } from '../api/flowers';
+import { createFlower, getFlower } from '../api/flowers';
 
 
 </script>
@@ -21,7 +21,11 @@ export default {
     methods: {
         async loadFlower(){
             this.flowers = await getFlower();
-        } 
+        },
+        async submitCreateFlower(){
+            await createFlower(this.newFlower);
+            await this.loadFlower();
+        }
     },
     mounted(){
         this.loadFlower();
@@ -31,6 +35,22 @@ export default {
 
 </script>
 <template>
+    <form @submit.prevent="submitCreateFlower">
+        <label for="name">Name</label>
+        <input v-model="newFlower.name" type="text" name="name">
+        
+        <label for="color">Color</label>
+        <input v-model="newFlower.color" type="text" name="color">
+        
+        <label for="image">Image</label>
+        <input v-model="newFlower.image" type="text" name="image">
+        
+        <label for="isAngiosperm">IsAngiosperm</label>
+        <input v-model="newFlower.isAngiosperm "type="checkbox" name="isAngiosperm">
+
+        <button type="submit">Hozzáadás</button>
+    </form>
+
     <table>
         <thead>
             <tr>
@@ -39,6 +59,7 @@ export default {
                 <th>color</th>
                 <th>image</th>
                 <th>isAngiosperm</th>
+                <th>műveletek</th>
             </tr>
         </thead>
         <tbody>
@@ -48,6 +69,7 @@ export default {
                 <td>{{ flower.color }}</td>
                 <td><img :src= "flower.image" :alt="flower.name"></td>
                 <td>{{ flower.isAngiosperm ? "nyilvatermő" : "nem" }}</td>
+                <td><button>Törlés</button></td>
             </tr>
         </tbody>
     </table>
